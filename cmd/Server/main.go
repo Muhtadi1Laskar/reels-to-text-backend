@@ -44,6 +44,24 @@ func main() {
 			handler.VideoDetailsHandler(w, r, r.Context(), db)
 	})
 
+	mux.HandleFunc(
+		"/api/v1/recommendations/all", 
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.RetriveAllRecHandler(w, r, r.Context(), db)
+	})
+
+	mux.HandleFunc(
+		"/api/v1/recommendations/all/filter", 
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.RetriveRecQueryHandler(w, r, r.Context(), db)
+	})
+
+	mux.HandleFunc(
+		"/api/v1/recommendations/{recommendationID}", 
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.RetriveRecDetailsHandler(w, r, r.Context(), db)
+	})
+
 	fmt.Println("Server is running on 8080")
 
 	http.ListenAndServe(":8080", middleware.EnableCORS(mux))

@@ -1,0 +1,43 @@
+# --- Compiled Binaries and Build Artifacts ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+/bin/
+/build/
+/dist/
+*.out
+
+# --- Go Workspace and Dependencies ---
+go.work
+go.work.sum
+# vendor/   # ⚠️ Note: If your project uses vendoring to manage dependencies, you may need to commit this directory
+
+# --- Test and Coverage Reports ---
+coverage.*
+*.coverprofile
+profile.cov
+
+# --- Environment Variables and Sensitive Configuration ---
+.env
+.env.*
+*.local.yaml
+
+# --- IDE and Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Operating System Junk Files ---
+.DS_Store
+Thumbs.db
+
+# --- Logs and Temporary Files ---
+*.log
+logs/
+*.tmp
+*.pid

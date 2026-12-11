@@ -1,0 +1,50 @@
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"reels-to-text/internal/config/database"
+	"reels-to-text/internal/handler"
+	"reels-to-text/internal/middleware"
+
+	"github.com/joho/godotenv"
+)
+
+
+func main() {
+	if err := godotenv.Load(); err != nil {
+		log.Fatal("Error loading .env files")
+	}
+	db, err := database.ConnectDB()
+	if err != nil {
+		log.Fatalf("Database connection failed: %v", err)
+	}
+	defer db.Close()
+
+	fmt.Println("Connected to PostgreSQL")
+
+	mux := http.NewServeMux()
+
+	mux.HandleFunc(
+		"/api/v1/videos/all",
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.RetriveAllVideoHandler(w, r, r.Context(), db)
+	})
+
+	mux.HandleFunc(
+		"/api/v1/videos/all/filter", 
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.RetriveVideoQueryHandler(w, r, r.Context(), db)
+	})
+	
+	mux.HandleFunc(
+		"/api/v1/videos/{videoID}", 
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.VideoDetailsHandler(w, r, r.Context(), db)
+	})
+
+	fmt.Println("Server is running on 8080")
+
+	http.ListenAndServe(":8080", middleware.EnableCORS(mux))
+}

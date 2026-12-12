@@ -22,6 +22,7 @@ func RetriveAllVideoHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
@@ -48,6 +49,7 @@ func RetriveVideoQueryHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
@@ -72,6 +74,7 @@ func VideoDetailsHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)

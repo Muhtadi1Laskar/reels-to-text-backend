@@ -68,7 +68,7 @@ func GetRecByQueryService(
 			Message: "Successfully fetched all the recommendations",
 			Recommendations: recommendations,
 		}
-		return response, fmt.Errorf("no saved videos found")
+		return response, nil
 	}
 
 	response = model.RecAllResponseModel[[]model.AllRecModel] {

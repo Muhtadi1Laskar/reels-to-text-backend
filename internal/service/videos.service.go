@@ -65,14 +65,13 @@ func RetriveVideoQueryService(
 			Message: "Successfully fetched the videos",
 			Videos:  videos,
 		}
+		return response, nil
 	}
 
 	response = model.AllVideoResponse[[]model.AllVidoesModel]{
 		Message: "Successfully fetched the videos",
 		Videos:  videos,
 	}
-
-	fmt.Println("DATA: ", videos)
 
 	return response, nil
 }

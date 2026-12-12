@@ -90,6 +90,20 @@ func GetRecDetailsService(
 ) {
 	var response model.RecDetailsResponseModel[model.RecDetailsModel]
 
+	doesExists, err := repository.CheckRecExist(
+		ctx,
+		pool,
+		recommendationID,
+	)
+	if err != nil {
+		return model.RecDetailsResponseModel[model.RecDetailsModel]{}, err
+	}
+
+	if !doesExists {
+		return model.RecDetailsResponseModel[model.RecDetailsModel]{}, 
+				fmt.Errorf("Invalid recommendationID")
+	}
+
 	recommendations, err := repository.GetRecDetails(
 		ctx, 
 		pool,

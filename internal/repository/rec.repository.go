@@ -158,3 +158,26 @@ func GetRecDetails(
 
 	return recommendation, nil
 }
+
+func CheckRecExist(
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	recommendationID string,
+) (
+	bool,
+	error,
+) {
+	var exists bool
+
+	query := `
+		SELECT 
+		EXISTS(SELECT 1 FROM recommendations WHERE recommendation_id = $1)
+	`
+
+	err := pool.QueryRow(ctx, query, recommendationID).Scan(&exists)
+	if err != nil {
+		return false, fmt.Errorf("failed to check recommendation: %w", err)
+	}
+
+	return exists, nil
+}

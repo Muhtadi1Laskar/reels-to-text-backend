@@ -25,6 +25,7 @@ func RetriveAllRecHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
@@ -52,6 +53,7 @@ func RetriveRecQueryHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
@@ -77,6 +79,7 @@ func RetriveRecDetailsHandler(
 			http.StatusInternalServerError,
 			err.Error(),
 		)
+		return
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)

@@ -15,8 +15,9 @@ import (
 
 func main() {
 	if err := godotenv.Load(); err != nil {
-		log.Fatal("Error loading .env files")
+		log.Println("Error loading .env files")
 	}
+
 	db, err := database.ConnectDB()
 	if err != nil {
 		log.Fatalf("Database connection failed: %v", err)

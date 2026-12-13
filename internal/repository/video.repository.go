@@ -27,7 +27,8 @@ func GetVideo(
             video_url,
             thumbnail_url,
             video_category
-        FROM videos;
+        FROM videos
+		ORDER BY created_at DESC;
 	`
 
 	rows, err := pool.Query(ctx, query)

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"reels-to-text/internal/config/database"
 	"reels-to-text/internal/handler"
 	"reels-to-text/internal/middleware"
@@ -25,6 +26,7 @@ func main() {
 	fmt.Println("Connected to PostgreSQL")
 
 	mux := http.NewServeMux()
+	PORT := os.Getenv("PORT")
 
 	mux.HandleFunc(
 		"/api/v1/videos/all",
@@ -64,5 +66,5 @@ func main() {
 
 	fmt.Println("Server is running on 8080")
 
-	http.ListenAndServe(":8080", middleware.EnableCORS(mux))
+	http.ListenAndServe(":"+PORT, middleware.EnableCORS(mux))
 }

@@ -18,7 +18,7 @@ type Recommendations struct {
 	Category          *string `json:"category" db:"category"`
 	// Status            bool   `json:"status" db:"status"`
 	ThumbnailURL *string `json:"thumbnail" db:"thumbnail"`
-	PageCount    int     `json:"page_count" db:"page_count"`
+	PageCount    *int     `json:"page_count" db:"page_count"`
 }
 
 type VideoDetailsModel struct {
@@ -47,7 +47,7 @@ type RawVideoDetailsModel struct {
 	Category          *string   `json:"category" db:"category"`
 	// Status            bool   `json:"status" db:"status"`
 	ThumbnailURL *string `json:"thumbnail" db:"thumbnail"`
-	PageCount    int     `json:"page_count" db:"page_count"`
+	PageCount    *int     `json:"page_count" db:"page_count"`
 }
 
 type AllVideoResponse[T any] struct {

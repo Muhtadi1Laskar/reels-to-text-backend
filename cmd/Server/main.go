@@ -65,6 +65,18 @@ func main() {
 			handler.RetriveRecDetailsHandler(w, r, r.Context(), db)
 	})
 
+	mux.HandleFunc(
+		"/api/v1/job/create",
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.StartJobHandler(w, r, r.Context(), db)
+	})
+
+	mux.HandleFunc(
+		"/api/v1/job/update/{jobID}",
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.GetJobStatusUpdate(w, r, r.Context(), db)
+	})
+
 	fmt.Println("Server is running on 8080")
 
 	http.ListenAndServe(":"+PORT, middleware.EnableCORS(mux))

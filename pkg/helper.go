@@ -2,6 +2,8 @@ package pkg
 
 import (
 	"encoding/json"
+	"fmt"
+	"io"
 	"net/http"
 )
 
@@ -30,4 +32,18 @@ func WriteError(
 		statusCode, 
 		ErrorResponse{ Error: err },
 	)
+}
+
+func ReadRequestBody (r *http.Request, target interface{}) error {
+	reqBody, err := io.ReadAll(r.Body)
+	if err != nil {
+		return  fmt.Errorf("unable to read request body: %w", err)
+	}
+	defer r.Body.Close()
+
+	if err := json.Unmarshal(reqBody, target); err != nil {
+		return fmt.Errorf("failed to read request body: %w", err)
+	}
+
+	return nil
 }

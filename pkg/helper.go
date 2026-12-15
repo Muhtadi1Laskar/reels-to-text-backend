@@ -6,6 +6,8 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+
+	"github.com/go-playground/validator/v10"
 )
 
 type ErrorResponse struct {
@@ -44,6 +46,12 @@ func ReadRequestBody (r *http.Request, target interface{}) error {
 
 	if err := json.Unmarshal(reqBody, target); err != nil {
 		return fmt.Errorf("failed to read request body: %w", err)
+	}
+
+	validate := validator.New()
+	err = validate.Struct(target)
+	if err != nil {
+		return fmt.Errorf("request body validation failed: %w", err)
 	}
 
 	return nil

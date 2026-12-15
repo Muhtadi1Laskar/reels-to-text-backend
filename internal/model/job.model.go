@@ -26,7 +26,7 @@ type WorkFlowDispatchResponse struct {
 }
 
 type JobRequestModel struct {
-	URL string `json:"url"`
+	URL string `json:"url" validate:"required"`
 }
 
 type WorkFlowRunStatus struct {

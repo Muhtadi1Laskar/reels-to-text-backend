@@ -55,6 +55,23 @@ func GetJobStatusUpdate(
 ) {
 	jobID := r.PathValue("jobID")
 
+	if jobID == "" {
+		pkg.WriteError(
+			w,
+			http.StatusBadRequest,
+			"Please provide a valid joID",
+		)
+		return
+	}
+
+	if !pkg.IsValidUUIDRegex(jobID) {
+		pkg.WriteError(
+			w,
+			http.StatusBadRequest,
+			"Please provide a valid joID",
+		)
+		return
+	}
 
 	responseBody, err := service.CheckJobStatusService(
 		ctx,

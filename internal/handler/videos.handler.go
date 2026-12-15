@@ -37,6 +37,15 @@ func RetriveVideoQueryHandler(
 	queryParams := r.URL.Query()
 	searchTerm := queryParams.Get("category")
 
+	if searchTerm == "" {
+		pkg.WriteError(
+			w,
+			http.StatusBadRequest,
+			"Please provide the category as query",
+		)
+		return
+	}
+
 	response, err := service.RetriveVideoQueryService(
 		ctx,
 		pool,
@@ -63,6 +72,24 @@ func VideoDetailsHandler(
 ) {
 	videoID := r.PathValue("videoID")
 
+	if videoID == "" {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a videoID",
+		)
+		return
+	}
+
+	if !pkg.IsValidUUIDRegex(videoID) {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a valid videoID",
+		)
+		return
+	}
+
 	response, err := service.VideoDetailService(
 		ctx,
 		pool,
@@ -70,7 +97,7 @@ func VideoDetailsHandler(
 	)
 	if err != nil {
 		pkg.WriteError(
-			w, 
+			w,
 			http.StatusInternalServerError,
 			err.Error(),
 		)

@@ -74,7 +74,7 @@ func VideoDetailsHandler(
 
 	if videoID == "" {
 		pkg.WriteError(
-			w, 
+			w,
 			http.StatusBadRequest,
 			"Please provide a videoID",
 		)
@@ -83,7 +83,7 @@ func VideoDetailsHandler(
 
 	if !pkg.IsValidUUIDRegex(videoID) {
 		pkg.WriteError(
-			w, 
+			w,
 			http.StatusBadRequest,
 			"Please provide a valid videoID",
 		)
@@ -91,6 +91,49 @@ func VideoDetailsHandler(
 	}
 
 	response, err := service.VideoDetailService(
+		ctx,
+		pool,
+		videoID,
+	)
+	if err != nil {
+		pkg.WriteError(
+			w,
+			http.StatusInternalServerError,
+			err.Error(),
+		)
+		return
+	}
+
+	pkg.WriteJSONResponse(w, http.StatusOK, response)
+}
+
+func DeleteVideoHandler(
+	w http.ResponseWriter,
+	r *http.Request,
+	ctx context.Context,
+	pool *pgxpool.Pool,
+) {
+	videoID := r.PathValue("videoID")
+
+	if videoID == "" {
+		pkg.WriteError(
+			w,
+			http.StatusBadRequest,
+			"Please provide a videoID",
+		)
+		return
+	}
+
+	if !pkg.IsValidUUIDRegex(videoID) {
+		pkg.WriteError(
+			w,
+			http.StatusBadRequest,
+			"Please provide a valid videoID",
+		)
+		return
+	}
+
+	response, err := service.DeleteVideoService(
 		ctx,
 		pool,
 		videoID,

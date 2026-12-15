@@ -102,3 +102,28 @@ func VideoDetailService(
 
 	return response, nil
 }
+
+func DeleteVideoService (
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	videoID string,
+) (
+	model.VideoDeleteResponse,
+	error,
+) {
+	err := repository.DeleteVideo(
+		ctx, 
+		pool,
+		videoID,
+	)
+	if err != nil {
+		return model.VideoDeleteResponse{}, err
+	}
+
+	response := model.VideoDeleteResponse{
+		Message: fmt.Sprintf("Successfully deleted the video: %s", videoID),
+		VideoID: videoID,
+	}
+
+	return response, nil
+}

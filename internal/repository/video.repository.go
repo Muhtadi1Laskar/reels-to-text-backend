@@ -93,7 +93,6 @@ func GetVideoDetails(
 	pool *pgxpool.Pool,
 	videoID string,
 ) (model.VideoDetailsModel, error) {
-	fmt.Println("Video ID: ", videoID)
 	query := `
 		SELECT
 			v.video_id,
@@ -168,4 +167,30 @@ func GetVideoDetails(
 	}
 
 	return video, nil
+}
+
+
+func DeleteVideo (
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	videoID string,
+) error {
+	query := `
+		DELETE FROM videos
+		WHERE video_id = $1;
+	`
+	result, err := pool.Exec(
+		ctx,
+		query,
+		videoID,
+	)
+	if err != nil {
+		return fmt.Errorf("failed to deleted the video: %w", err)
+	}
+
+	if result.RowsAffected() == 0 {
+		return fmt.Errorf("job not found: %w", err)
+	}
+
+	return nil
 }

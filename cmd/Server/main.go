@@ -29,6 +29,11 @@ func main() {
 	PORT := os.Getenv("PORT")
 
 	mux.HandleFunc(
+		"/api/v1/healthCheck", 
+		handler.HealthCheck,
+	)
+
+	mux.HandleFunc(
 		"/api/v1/videos/all",
 		func(w http.ResponseWriter, r *http.Request) {
 			handler.RetriveAllVideoHandler(w, r, r.Context(), db)

@@ -149,3 +149,19 @@ func DeleteVideoHandler(
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
 }
+
+
+func HealthCheck (
+	w http.ResponseWriter,
+	r *http.Request,
+) {
+	type HealthCheckModel struct {
+		Message string `json:"message"`
+	}
+
+	response := HealthCheckModel{
+		Message: "Hello World",
+	}
+
+	pkg.WriteJSONResponse(w, http.StatusOK, response)
+}

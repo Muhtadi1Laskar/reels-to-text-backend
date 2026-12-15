@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"regexp"
 )
 
 type ErrorResponse struct {
@@ -46,4 +47,11 @@ func ReadRequestBody (r *http.Request, target interface{}) error {
 	}
 
 	return nil
+}
+
+func IsValidUUIDRegex (u string) bool {
+	var uuidRegex = regexp.MustCompile(
+		`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$`,
+	)
+	return  uuidRegex.MatchString(u)
 }

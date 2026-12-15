@@ -41,6 +41,15 @@ func RetriveRecQueryHandler(
 	queryParam := r.URL.Query()
 	searchTerm := queryParam.Get("category")
 
+	if searchTerm == "" {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide the category as query",
+		)
+		return
+	}
+
 	response, err := service.GetRecByQueryService(
 		ctx,
 		pool,
@@ -67,6 +76,23 @@ func RetriveRecDetailsHandler(
 	pool *pgxpool.Pool,
 ) {
 	recommendationID := r.PathValue("recommendationID")
+
+	if recommendationID == "" {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a valid recommendationID in the url",
+		)
+	}
+
+	if !pkg.IsValidUUIDRegex(recommendationID) {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a valid recommendationID in the URL",
+		)
+		return
+	}
 
 	response, err := service.GetRecDetailsService(
 		ctx,

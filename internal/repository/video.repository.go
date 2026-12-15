@@ -102,6 +102,7 @@ func GetVideoDetails(
 			v.thumbnail_url AS video_thumbnail_url,
 			v.video_category,
 			v.created_at AS video_created_at,
+			v.embedded_url,
 
 			r.recommendation_id,
 			r.title,
@@ -162,6 +163,7 @@ func GetVideoDetails(
 		VideoThumbnailURL: videoDetail[0].VideoThumbnailURL,
 		VideoCategory:     videoDetail[0].VideoCategory,
 		VideoCreatedAt:    &videoCreatedAt,
+		EmbeddedURL:       videoDetail[0].EmbeddedURL,
 
 		Recommendations: recommendations,
 	}
@@ -169,8 +171,7 @@ func GetVideoDetails(
 	return video, nil
 }
 
-
-func DeleteVideo (
+func DeleteVideo(
 	ctx context.Context,
 	pool *pgxpool.Pool,
 	videoID string,

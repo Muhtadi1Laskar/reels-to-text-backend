@@ -30,6 +30,7 @@ type VideoDetailsModel struct {
 	VideoCategory     *string `json:"video_category" db:"video_category"`
 	VideoCreatedAt    *string `json:"video_created_at" db:"video_created_at"`
 	EmbeddedURL       *string `json:"embedded_url" db:"embedded_url"`
+	KeyTakeaway *string `json:"key_takeaway" db:"key_takeaway"`
 
 	Recommendations []Recommendations `json:"recommendations" db:"recommendations"`
 }
@@ -43,6 +44,7 @@ type RawVideoDetailsModel struct {
 	VideoCategory     *string   `json:"video_category" db:"video_category"`
 	VideoCreatedAt    time.Time `json:"video_created_at" db:"video_created_at"`
 	EmbeddedURL       *string   `json:"embedded_url" db:"embedded_url"`
+	KeyTakeaway *string `json:"key_takeaway" db:"key_takeaway"`
 	RecommendationID  *string   `json:"recommendation_id" db:"recommendation_id"`
 	Title             *string   `json:"title" db:"title"`
 	RecomendedCreator *string   `json:"recommendation_creator" db:"recommendation_creator"`

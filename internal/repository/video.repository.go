@@ -103,6 +103,7 @@ func GetVideoDetails(
 			v.video_category,
 			v.created_at AS video_created_at,
 			v.embedded_url,
+			v.key_takeaway,
 
 			r.recommendation_id,
 			r.title,
@@ -164,6 +165,7 @@ func GetVideoDetails(
 		VideoCategory:     videoDetail[0].VideoCategory,
 		VideoCreatedAt:    &videoCreatedAt,
 		EmbeddedURL:       videoDetail[0].EmbeddedURL,
+		KeyTakeaway:       videoDetail[0].KeyTakeaway,
 
 		Recommendations: recommendations,
 	}

@@ -25,6 +25,7 @@ func GetAllRec(
             r.title,
 			r.creator,
             r.category,
+			r.status,
 
             em.thumbnail,
             em.page_count
@@ -70,6 +71,7 @@ func GetRecByQuery[T any](
             r.title,
 			r.creator,
             r.category,
+			r.status,
 
             em.thumbnail,
             em.page_count
@@ -116,6 +118,7 @@ func GetRecDetails(
             r.title,
 			r.creator,
             r.category,
+			r.status,
 
             em.provider,
             em.authors,

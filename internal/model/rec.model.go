@@ -9,7 +9,8 @@ type AllRecModel struct {
 	Creator          *string `json:"creator" db:"creator"`
 	Cateogry         *string `json:"category" db:"category"`
 	Thumbnail        *string `json:"thumbnail" db:"thumbnail"`
-	PageCount        *int     `json:"page_count" db:"page_count"`
+	PageCount        *int    `json:"page_count" db:"page_count"`
+	Status           *string `json:"status" db:"status"`
 }
 
 type RecDetailsModel struct {
@@ -26,7 +27,8 @@ type RecDetailsModel struct {
 	InfoURL       *string  `json:"info_url" db:"info_url"`
 	Description   *string  `json:"description" db:"description"`
 	PublishedDate *string  `json:"published_date" db:"published_date"`
-	PageCount     *int      `json:"page_count" db:"page_count"`
+	PageCount     *int     `json:"page_count" db:"page_count"`
+	Status        *string  `json:"status" db:"status"`
 
 	VideoTitle        *string `json:"video_title" db:"video_title"`
 	VideoThumbnailURL *string `json:"video_thumbnail_url" db:"video_thumbnail_url"`

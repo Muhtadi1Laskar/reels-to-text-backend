@@ -13,6 +13,14 @@ type AllRecModel struct {
 	Status           *string `json:"status" db:"status"`
 }
 
+type SingleRecModel struct {
+	RecommendationID string  `json:"recommendation_id" db:"recommendation_id"`
+	Title            *string `json:"title" db:"title"`
+	Creator          *string `json:"creator" db:"creator"`
+	Cateogry         *string `json:"category" db:"category"`
+	Status           *string `json:"status" db:"status"`
+}
+
 type RecDetailsModel struct {
 	RecommendationID string  `json:"recommendation_id" db:"recommendation_id"`
 	VideoID          string  `json:"video_id" db:"video_id"`
@@ -43,4 +51,13 @@ type RecAllResponseModel[T any] struct {
 type RecDetailsResponseModel[T any] struct {
 	Message        string `json:"message" db:"message"`
 	Recommendation T      `json:"recommendation"`
+}
+
+type RecUpdateResponseModel[T any] struct {
+	Message        string `json:"message"`
+	Recommendation T      `json:"recommendation"`
+}
+
+type UpdateRequestModel struct {
+	Status string `json:"status" validate:"required"`
 }

@@ -120,3 +120,47 @@ func GetRecDetailsService(
 
 	return response, nil
 }
+
+
+func UpdateRecStatusService (
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	recommendationID string,
+	status string,
+) (
+	model.RecUpdateResponseModel[model.SingleRecModel],
+	error,
+) {
+	var response model.RecUpdateResponseModel[model.SingleRecModel]
+
+	doesExists, err := repository.CheckRecExist(
+		ctx,
+		pool,
+		recommendationID,
+	)
+	if err != nil {
+		return model.RecUpdateResponseModel[model.SingleRecModel]{}, err
+	}
+
+	if !doesExists {
+		return model.RecUpdateResponseModel[model.SingleRecModel]{}, 
+				fmt.Errorf("Invalid recommendationID")
+	}
+
+	updatedRec, err := repository.UpdateRecStatus(
+		ctx, 
+		pool,
+		recommendationID,
+		status,
+	)
+	if err != nil {
+		return model.RecUpdateResponseModel[model.SingleRecModel]{}, err
+	}
+
+	response = model.RecUpdateResponseModel[model.SingleRecModel]{
+		Message: "Successfully updated the status",
+		Recommendation: updatedRec,
+	}
+
+	return response, nil
+}

@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"reels-to-text/internal/model"
 
@@ -183,4 +184,67 @@ func CheckRecExist(
 	}
 
 	return exists, nil
+}
+
+
+func UpdateRecStatus (
+	ctx context.Context,
+	pool *pgxpool.Pool,
+	recommendationID string,
+	status string,
+) (model.SingleRecModel, error) {
+	validStatus := map[string]bool{
+		"to_read": true,
+		"reading": true,
+		"read": true,
+		"watch": true,
+		"watching": true,
+		"watched": true,
+	}
+
+	if !validStatus[status] {
+		return model.SingleRecModel{}, fmt.Errorf(
+			"invalid recommendation status: %s", 
+			status,
+		)
+	}
+
+	var recommendation model.SingleRecModel
+
+	query := `
+		UPDATE recommendations
+			SET status = $1
+		WHERE recommendation_id = $2
+		RETURNING 
+			recommendation_id, 
+			title, 
+			creator, 
+			category, 
+			status;
+	`
+
+	err := pool.QueryRow(
+		ctx, 
+		query, 
+		status, 
+		recommendationID,
+		).Scan(
+			&recommendation.RecommendationID,
+			&recommendation.Title,
+			&recommendation.Creator,
+			&recommendation.Cateogry,
+			&recommendation.Status,
+		)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return recommendation, fmt.Errorf("recommendation not found")
+		}
+
+		return recommendation, fmt.Errorf(
+			"failed to update recommendation status: %w",
+			err,
+		)
+	}
+
+	return recommendation, nil
 }

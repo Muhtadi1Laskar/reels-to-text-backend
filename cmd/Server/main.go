@@ -76,6 +76,12 @@ func main() {
 		})
 
 	mux.HandleFunc(
+		"/api/v1/recommendations/{recommendationID}/update",
+		func(w http.ResponseWriter, r *http.Request) {
+			handler.UpdateRecStatusHandler(w, r, r.Context(), db)
+		})
+
+	mux.HandleFunc(
 		"/api/v1/job/create",
 		func(w http.ResponseWriter, r *http.Request) {
 			handler.StartJobHandler(w, r, r.Context(), db)

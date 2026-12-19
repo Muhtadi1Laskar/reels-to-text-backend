@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"net/http"
+	"reels-to-text/internal/model"
 	"reels-to-text/internal/service"
 	"reels-to-text/pkg"
 
@@ -39,7 +40,18 @@ func RetriveRecQueryHandler(
 	pool *pgxpool.Pool,
 ) {
 	queryParam := r.URL.Query()
-	searchTerm := queryParam.Get("category")
+	var searchTerm string
+	var queryField string
+
+	if category := queryParam.Get("category"); category != "" {
+		searchTerm = category
+		queryField = "category"
+	}
+
+	if status := queryParam.Get("status"); status != "" {
+		searchTerm = status
+		queryField = "status"
+	}
 
 	if searchTerm == "" {
 		pkg.WriteError(
@@ -53,7 +65,7 @@ func RetriveRecQueryHandler(
 	response, err := service.GetRecByQueryService(
 		ctx,
 		pool,
-		"category",
+		queryField,
 		searchTerm,
 	)
 	if err != nil {
@@ -109,4 +121,61 @@ func RetriveRecDetailsHandler(
 	}
 
 	pkg.WriteJSONResponse(w, http.StatusOK, response)
+}
+
+
+func UpdateRecStatusHandler(
+	w http.ResponseWriter,
+	r *http.Request,
+	ctx context.Context,
+	pool *pgxpool.Pool,
+) {
+	var requestBody model.UpdateRequestModel
+
+	recommendationID := r.PathValue("recommendationID")
+
+	if recommendationID == "" {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a valid recommendationID in the url",
+		)
+	}
+
+	if !pkg.IsValidUUIDRegex(recommendationID) {
+		pkg.WriteError(
+			w, 
+			http.StatusBadRequest,
+			"Please provide a valid recommendationID in the URL",
+		)
+		return
+	}
+
+	if err := pkg.ReadRequestBody(r, &requestBody); err != nil {
+		pkg.WriteError(
+			w, 
+			http.StatusInternalServerError,
+			err.Error(),
+		)
+		return 
+	}
+
+	status := requestBody.Status
+
+	responseBody, err := service.UpdateRecStatusService(
+		ctx,
+		pool,
+		recommendationID,
+		status,
+	)
+	if err != nil {
+		pkg.WriteError(
+			w,
+			http.StatusInternalServerError,
+			err.Error(),
+		)
+		return
+	}
+
+	pkg.WriteJSONResponse(w, http.StatusOK, responseBody)
 }

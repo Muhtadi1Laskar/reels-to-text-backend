@@ -214,18 +214,6 @@ func UpdateRecStatus (
 
 	var recommendation model.SingleRecModel
 
-	// query := `
-	// 	UPDATE recommendations
-	// 		SET status = $1
-	// 	WHERE recommendation_id = $2
-	// 	RETURNING 
-	// 		recommendation_id, 
-	// 		title, 
-	// 		creator, 
-	// 		category, 
-	// 		status;
-	// `
-
 	query := `
 		UPDATE recommendations
 		SET status = $1

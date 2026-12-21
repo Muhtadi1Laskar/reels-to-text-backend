@@ -237,6 +237,7 @@ func UpdateRecStatus (
 			WHERE recommendation_id = $2
 		);
 	`
+	
 
 	err := pool.QueryRow(
 		ctx, 

@@ -227,11 +227,11 @@ func UpdateRecStatus (
 		UPDATE recommendations
 		SET status = $1
 		WHERE (
-			title,
+			LOWER(TRIM(title)),
 			category
 		) = (
 			SELECT 
-				title,
+				LOWER(TRIM(title)),
 				category
 			FROM recommendations
 			WHERE recommendation_id = $2

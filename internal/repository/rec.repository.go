@@ -66,7 +66,7 @@ func GetRecByQuery[T any](
 	var recommendations []model.AllRecModel
 
 	query := fmt.Sprintf(`
-		SELECT 
+		SELECT DISTINCT ON (r.title)
             r.recommendation_id,
             r.video_id,
             r.title,

@@ -235,9 +235,15 @@ func UpdateRecStatus (
 				category
 			FROM recommendations
 			WHERE recommendation_id = $2
-		);
+		)
+		RETURNING 
+			recommendation_id, 
+			title, 
+			creator, 
+			category, 
+			status;
 	`
-	
+
 
 	err := pool.QueryRow(
 		ctx, 

@@ -20,7 +20,7 @@ func GetAllRec(
 	var recommendations []model.AllRecModel
 
 	query := `
-		SELECT DISTINCT ON (r.title)
+		SELECT
 			r.recommendation_id,
 			r.video_id,
 			r.title,
@@ -35,8 +35,6 @@ func GetAllRec(
 
         JOIN external_metadata em
             ON r.recommendation_id = em.recommendation_id
-		
-		ORDER BY r.title, r.updated_at DESC;
 	`
 
 	rows, err := pool.Query(ctx, query)
@@ -68,7 +66,7 @@ func GetRecByQuery[T any](
 	var recommendations []model.AllRecModel
 
 	query := fmt.Sprintf(`
-		SELECT DISTINCT ON (r.title)
+		SELECT
             r.recommendation_id,
             r.video_id,
             r.title,
@@ -85,8 +83,6 @@ func GetRecByQuery[T any](
             ON r.recommendation_id = em.recommendation_id
         
         WHERE r.%s = $1
-		
-		ORDER BY r.title, r.updated_at DESC;
 	`, queryField)
 
 	rows, err := pool.Query(ctx, query, data)
@@ -215,16 +211,31 @@ func UpdateRecStatus (
 
 	var recommendation model.SingleRecModel
 
+	// query := `
+	// 	UPDATE recommendations
+	// 		SET status = $1
+	// 	WHERE recommendation_id = $2
+	// 	RETURNING 
+	// 		recommendation_id, 
+	// 		title, 
+	// 		creator, 
+	// 		category, 
+	// 		status;
+	// `
+
 	query := `
 		UPDATE recommendations
-			SET status = $1
-		WHERE recommendation_id = $2
-		RETURNING 
-			recommendation_id, 
-			title, 
-			creator, 
-			category, 
-			status;
+		SET status = $1
+		WHERE (
+			title,
+			category
+		) = (
+			SELECT 
+				title,
+				category
+			FROM recommendations
+			WHERE recommendation_id = $2
+		);
 	`
 
 	err := pool.QueryRow(

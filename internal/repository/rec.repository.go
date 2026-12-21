@@ -67,7 +67,7 @@ func GetRecByQuery[T any](
 
 	query := fmt.Sprintf(`
 		SELECT DISTINCT ON (
-			r.title,
+			LOWER(TRIM(r.title)),
 			r.category
 		)
             r.recommendation_id,

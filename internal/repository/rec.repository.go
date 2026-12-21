@@ -23,7 +23,7 @@ func GetAllRec(
 		SELECT 
             r.recommendation_id,
             r.video_id,
-            r.title,
+            DISTINCT(r.title),
 			r.creator,
             r.category,
 			r.status,

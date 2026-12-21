@@ -20,7 +20,7 @@ func GetAllRec(
 	var recommendations []model.AllRecModel
 
 	query := `
-		SELECT
+		SELECT 
 			r.recommendation_id,
 			r.video_id,
 			r.title,
@@ -66,7 +66,10 @@ func GetRecByQuery[T any](
 	var recommendations []model.AllRecModel
 
 	query := fmt.Sprintf(`
-		SELECT
+		SELECT DISTINCT ON (
+			r.title,
+			r.category
+		)
             r.recommendation_id,
             r.video_id,
             r.title,
@@ -243,7 +246,6 @@ func UpdateRecStatus (
 			category, 
 			status;
 	`
-
 
 	err := pool.QueryRow(
 		ctx, 

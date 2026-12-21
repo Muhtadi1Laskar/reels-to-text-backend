@@ -20,16 +20,16 @@ func GetAllRec(
 	var recommendations []model.AllRecModel
 
 	query := `
-		SELECT DISTINCT
-				r.recommendation_id,
-				r.video_id,
-				r.title,
-				r.creator,
-				r.category,
-				r.status,
+		SELECT DISTINCT ON (r.title)
+			r.recommendation_id,
+			r.video_id,
+			r.title,
+			r.creator,
+			r.category,
+			r.status,
 
-				em.thumbnail,
-				em.page_count
+			em.thumbnail,
+			em.page_count
 
         FROM recommendations r
 

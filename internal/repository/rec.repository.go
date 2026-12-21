@@ -35,6 +35,8 @@ func GetAllRec(
 
         JOIN external_metadata em
             ON r.recommendation_id = em.recommendation_id
+		
+		ORDER BY r.title, r.updated_at DESC;
 	`
 
 	rows, err := pool.Query(ctx, query)
@@ -83,6 +85,8 @@ func GetRecByQuery[T any](
             ON r.recommendation_id = em.recommendation_id
         
         WHERE r.%s = $1
+		
+		ORDER BY r.title, r.updated_at DESC;
 	`, queryField)
 
 	rows, err := pool.Query(ctx, query, data)

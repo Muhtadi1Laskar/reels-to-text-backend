@@ -54,6 +54,7 @@ func GetAllRec(
 	return recommendations, nil
 }
 
+
 func GetRecByQuery[T any](
 	ctx context.Context,
 	pool *pgxpool.Pool,

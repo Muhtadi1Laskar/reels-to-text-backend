@@ -29,7 +29,8 @@ func GetAllRec(
 			r.status,
 
 			em.thumbnail,
-			em.page_count
+			em.page_count,
+			em.authors AS external_metadata_creator
 
         FROM recommendations r
 
@@ -79,7 +80,8 @@ func GetRecByQuery[T any](
 			r.status,
 
             em.thumbnail,
-            em.page_count
+            em.page_count,
+			em.authors AS external_metadata_creator
 
         FROM recommendations r
 

@@ -11,6 +11,7 @@ type AllRecModel struct {
 	Thumbnail        *string `json:"thumbnail" db:"thumbnail"`
 	PageCount        *int    `json:"page_count" db:"page_count"`
 	Status           *string `json:"status" db:"status"`
+	ExternalMetadataCreator []string `json:"external_metadata_creator" db:"external_metadata_creator"`
 }
 
 type SingleRecModel struct {

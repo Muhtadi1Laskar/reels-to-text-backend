@@ -111,7 +111,8 @@ func GetVideoDetails(
 			r.category,
 
 			em.thumbnail,
-			em.page_count
+			em.page_count,
+			em.authors AS external_metadata_creator
 		
 		FROM videos v
 
@@ -152,6 +153,7 @@ func GetVideoDetails(
 			// Status: videoDetail[i].Status,
 			ThumbnailURL: videoDetail[i].ThumbnailURL,
 			PageCount:    videoDetail[i].PageCount,
+			ExternalMetadataCreator: videoDetail[i].ExternalMetadataCreator,
 		})
 	}
 
